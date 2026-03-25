@@ -9,10 +9,7 @@ RUN bun install
 
 COPY . .
 
-ENV DATABASE_URL = postgresql://postgres:testingcompose@localhost:5432/postgres
-
-RUN bunx prisma migrate dev 
-RUN bunx prisma generate 
+RUN bunx prisma generate
 RUN bun run build
 
-CMD [ "bun", "start" ]
+CMD [ "bun", "start:prod" ]

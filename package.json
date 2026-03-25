@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "build": "bun build ./src/index.ts --outdir ./dist --target bun --minify",
-    "start": "bun ./dist/index.js"
+    "migrate": "bunx prisma migrate dev",
+    "generate": "bunx prisma generate",
+    "start:prod": "bun run migrate && bun ./dist/index.js"
   },
   "devDependencies": {
     "@types/bun": "latest",
