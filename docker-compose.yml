@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres
+    container_name: dbcontainer
+    environment:
+      - POSTGRES_PASSWORD=learningcompose 
+    volumes:
+      - docker-compose:/var/lib/postgresql/data
+  app:
+    build:
+      context: ./
+      dockerfile: Dockerfile 
+    environment:
+      - DATABASE_URL=postgresql://postgres:learningcompose@dbcontainer:5432/postgres
+    ports:  
+      - "3000:3000"
+    depends_on:
+      - postgres
+volumes:
+  docker-compose:
+    
